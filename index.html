@@ -1,0 +1,540 @@
+
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NOVA DIGITAL — Создание сайтов</title>
+  <meta name="description" content="NOVA DIGITAL — создание современных сайтов для бизнеса.">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #08090d;
+      color: #f5f6fa;
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1120px, 90%);
+      margin: auto;
+    }
+
+    header {
+      padding: 24px 0;
+      border-bottom: 1px solid #20232d;
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .logo {
+      font-size: 23px;
+      font-weight: 800;
+      letter-spacing: 1px;
+    }
+
+    .logo span {
+      color: #668cff;
+    }
+
+    nav {
+      display: flex;
+      gap: 28px;
+      color: #c4c7d2;
+      font-size: 14px;
+    }
+
+    nav a:hover {
+      color: #7898ff;
+    }
+
+    .hero {
+      padding: 120px 0 110px;
+    }
+
+    .eyebrow {
+      color: #829cff;
+      letter-spacing: 3px;
+      font-size: 12px;
+      font-weight: bold;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      font-size: clamp(42px, 7vw, 76px);
+      line-height: 1.08;
+      max-width: 850px;
+      margin: 22px 0;
+      letter-spacing: -2px;
+    }
+
+    .gradient {
+      background: linear-gradient(90deg, #8ba9ff, #7762ed);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero p {
+      max-width: 590px;
+      color: #a9adbb;
+      font-size: 17px;
+      margin-bottom: 32px;
+    }
+
+    .button {
+      display: inline-block;
+      background: #6688ff;
+      color: #08090d;
+      padding: 14px 23px;
+      border-radius: 8px;
+      font-weight: bold;
+      transition: 0.2s;
+    }
+
+    .button:hover {
+      background: #8ca5ff;
+      transform: translateY(-2px);
+    }
+
+    .button.secondary {
+      background: transparent;
+      color: #f5f6fa;
+      border: 1px solid #42495c;
+      margin-left: 10px;
+    }
+
+    section {
+      padding: 85px 0;
+      border-top: 1px solid #20232d;
+      scroll-margin-top: 20px;
+    }
+
+    .section-title {
+      font-size: 36px;
+      margin-bottom: 14px;
+    }
+
+    .section-description {
+      color: #9da2b1;
+      max-width: 620px;
+      margin-bottom: 38px;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .about-text {
+      color: #a9adbb;
+      font-size: 17px;
+    }
+
+    .about-card {
+      background: #11141d;
+      border: 1px solid #272c3b;
+      border-radius: 14px;
+      padding: 30px;
+    }
+
+    .about-card strong {
+      color: #8ba5ff;
+      font-size: 30px;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .card {
+      background: #11141d;
+      border: 1px solid #272c3b;
+      border-radius: 13px;
+      padding: 27px;
+      transition: 0.2s;
+    }
+
+    .card:hover {
+      border-color: #6688ff;
+      transform: translateY(-4px);
+    }
+
+    .card h3 {
+      font-size: 19px;
+      margin-bottom: 12px;
+    }
+
+    .card p {
+      color: #a9adbb;
+      font-size: 14px;
+    }
+
+    .number {
+      color: #829cff;
+      font-size: 13px;
+      margin-bottom: 18px;
+      display: block;
+    }
+
+    .portfolio {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .project {
+      background: #11141d;
+      border: 1px solid #272c3b;
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    .project-visual {
+      min-height: 190px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #202c4c, #151722);
+      font-size: 30px;
+      font-weight: bold;
+    }
+
+ .project:nth-child(2) .project-visual {
+  background: linear-gradient(135deg, #463328, #17151a);
+}
+
+
+    .project-info {
+      padding: 24px;
+    }
+
+    .project-info p {
+      color: #a9adbb;
+      font-size: 14px;
+      margin-top: 8px;
+    }
+
+    .tag {
+      display: inline-block;
+      color: #9eb2ff;
+      border: 1px solid #35446f;
+      border-radius: 30px;
+      padding: 4px 10px;
+      font-size: 11px;
+      margin-top: 15px;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 15px;
+    }
+
+    .step {
+      padding: 22px;
+      background: #11141d;
+      border: 1px solid #272c3b;
+      border-radius: 12px;
+    }
+
+    .step b {
+      color: #829cff;
+      font-size: 25px;
+    }
+
+    .step h3 {
+      margin: 12px 0 8px;
+      font-size: 17px;
+    }
+
+    .step p {
+      color: #a9adbb;
+      font-size: 13px;
+    }
+
+    .contact-box {
+      background: linear-gradient(120deg, #182343, #171629);
+      border: 1px solid #34436c;
+      border-radius: 18px;
+      padding: 55px;
+      text-align: center;
+    }
+
+    .contact-box p {
+      color: #c0c6d8;
+      margin: 12px 0 25px;
+    }
+
+    footer {
+      padding: 28px 0;
+      color: #818697;
+      font-size: 13px;
+    }
+
+    .footer-content {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    @media (max-width: 750px) {
+      .hero {
+        padding: 85px 0;
+      }
+
+      .cards,
+      .about-grid,
+      .portfolio {
+        grid-template-columns: 1fr;
+      }
+
+      .steps {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      nav {
+        gap: 13px;
+        font-size: 12px;
+      }
+
+      .contact-box {
+        padding: 35px 20px;
+      }
+    }
+
+    @media (max-width: 430px) {
+      .nav {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .steps {
+        grid-template-columns: 1fr;
+      }
+
+      .button.secondary {
+        margin: 12px 0 0;
+      }
+
+      .footer-content {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="container nav">
+    <a href="#home" class="logo">NOVA DIGITAL<span>.</span></a>
+    <nav>
+      <a href="#about">О студии</a>
+      <a href="#services">Услуги</a>
+      <a href="#portfolio">Работы</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="container hero" id="home">
+    <span class="eyebrow">Digital studio</span>
+    <h1>Создаём сайты,<br>которые <span class="gradient">работают.</span></h1>
+    <p>
+      Разрабатываем современные сайты для бизнеса.
+      Продуманный дизайн, удобство и внимание к деталям.
+    </p>
+    <a href="#contacts" class="button">Обсудить проект →</a>
+    <a href="#portfolio" class="button secondary">Наши работы</a>
+  </div>
+
+  <section id="about">
+    <div class="container about-grid">
+      <div>
+        <span class="eyebrow">Кто мы</span>
+        <h2 class="section-title">О студии</h2>
+        <p class="about-text">
+          NOVA DIGITAL — небольшая digital-студия,
+          которая занимается созданием современных сайтов
+          для компаний, предпринимателей и малого бизнеса.
+          Наша задача — сделать понятный и удобный сайт,
+          который достойно представляет ваш бизнес в интернете.
+        </p>
+      </div>
+      <div class="about-card">
+        <strong>Идея → Результат</strong>
+        <p class="about-text">
+          Каждый проект начинается с понимания задачи.
+          Мы уделяем внимание структуре, визуальному стилю
+          и удобству использования сайта.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="container">
+      <span class="eyebrow">Что мы делаем</span>
+      <h2 class="section-title">Наши услуги</h2>
+      <p class="section-description">
+        Помогаем бизнесу представить себя в интернете
+        с помощью современных и удобных сайтов.
+      </p>
+
+      <div class="cards">
+        <div class="card">
+          <span class="number">01 / LANDING</span>
+          <h3>Лендинги</h3>
+ <p>Одностраничные сайты для презентации услуг,
+          товаров и привлечения клиентов.</p>
+        </div>
+
+        <div class="card">
+          <span class="number">02 / BUSINESS</span>
+          <h3>Сайты компаний</h3>
+          <p>Многостраничные сайты с информацией о компании,
+          её услугах и контактах.</p>
+        </div>
+
+        <div class="card">
+          <span class="number">03 / REDESIGN</span>
+          <h3>Редизайн</h3>
+          <p>Обновление внешнего вида и структуры
+          существующих сайтов.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="portfolio">
+    <div class="container">
+      <span class="eyebrow">Наши проекты</span>
+      <h2 class="section-title">Портфолио</h2>
+      <p class="section-description">
+        Здесь будут представлены наши демонстрационные
+        и реальные проекты.
+      </p>
+
+      <div class="portfolio">
+        <div class="project">
+          <div class="project-visual">BARBER STUDIO</div>
+          <div class="project-info">
+            <h3>Сайт барбершопа</h3>
+            <p>Концепт сайта с услугами, прайсом,
+            информацией о мастерах и контактами.</p>
+            <span class="tag">Демонстрационный проект</span>
+          </div>
+        </div>
+
+        <div class="project">
+          <div class="project-visual">COFFEE HOUSE</div>
+          <div class="project-info">
+            <h3>Сайт кофейни</h3>
+            <p>Концепт сайта с меню, фотографиями,
+            описанием заведения и адресом.</p>
+            <span class="tag">Демонстрационный проект</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="process">
+    <div class="container">
+      <span class="eyebrow">Простой процесс</span>
+      <h2 class="section-title">Как мы работаем</h2>
+      <p class="section-description">
+        От первой идеи до готового сайта.
+      </p>
+
+      <div class="steps">
+        <div class="step">
+          <b>01</b>
+          <h3>Обсуждение</h3>
+          <p>Узнаём ваши задачи и пожелания.</p>
+        </div>
+
+        <div class="step">
+          <b>02</b>
+          <h3>Планирование</h3>
+          <p>Определяем структуру и внешний вид сайта.</p>
+        </div>
+
+        <div class="step">
+          <b>03</b>
+          <h3>Разработка</h3>
+          <p>Создаём сайт и проверяем его работу.</p>
+        </div>
+
+        <div class="step">
+          <b>04</b>
+          <h3>Запуск</h3>
+          <p>Подготавливаем проект к публикации и передаче.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contacts">
+    <div class="container">
+      <div class="contact-box">
+        <span class="eyebrow">Есть идея?</span>
+        <h2 class="section-title">Давайте создадим что-то вместе.</h2>
+        <p>
+          Расскажите нам о своей идее — обсудим будущий проект.
+        </p>
+        <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
+
+  <a href="mailto:novadigital.studio@yandex.com" class="button">
+    Написать через Outlook →
+  </a>
+
+  <a href="https://mail.yandex.ru/" 
+     target="_blank" 
+     class="button secondary">
+    Яндекс Почта →
+  </a>
+
+</div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container footer-content">
+    <span>© 2026 NOVA DIGITAL. Все права защищены.</span>
+    <a href="#home">Наверх ↑</a>
+  </div>
+</footer>
+
+</body>
+</html>
